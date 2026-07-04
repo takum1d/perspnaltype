@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commander IF Profile Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0a0a0a;
+            --panel-bg: rgba(23, 23, 23, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --commander-red: #ef4444;
+            --commander-dark-red: #7f1d1d;
+            --analytical-blue: #3b82f6;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-base);
+            color: #f5f5f5;
+            background-image: 
+                radial-gradient(circle at 85% 15%, rgba(239, 68, 68, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 15% 85%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 1.5rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-4px);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .trait-bar-bg {
+            height: 8px;
+            background: #262626;
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .trait-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--commander-dark-red), var(--commander-red));
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .trait-marker {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 14px;
+            height: 14px;
+            background: #fff;
+            border: 2px solid var(--commander-red);
+            border-radius: 50%;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto space-y-10">
+        
+        <!-- HEADER PROFILE -->
+        <header class="glass-panel p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-center gap-8">
+            <div class="absolute -right-20 -top-20 opacity-5 text-9xl">
+                <i class="fa-solid fa-chess-knight"></i>
+            </div>
+            
+            <div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-red-500/30 bg-red-950/50 flex items-center justify-center shrink-0 shadow-[0_0_30px_rgba(239,68,68,0.2)]">
+                <i class="fa-solid fa-chess-king text-5xl md:text-6xl text-red-500"></i>
+            </div>
+            
+            <div class="flex-1 text-center md:text-left z-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-bold tracking-widest uppercase mb-4">
+                    <i class="fa-solid fa-fire-flame-curved"></i> Type: Commander IF
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-2">
+                    コマンダー <span class="text-red-500">IF</span>
+                </h1>
+                <p class="text-xl md:text-2xl font-bold text-slate-300 mb-4">
+                    卓越した統率力で勝利を掴む指揮者
+                </p>
+                <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">
+                    データと論理を武器に最適解を導き出すリーダー。感情や属人的な評価システムを嫌い、客観的な成果と根本的な課題解決を追求する生粋の戦略家です。
+                </p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- CORE TENDENCIES (6 Axes) -->
+            <section class="glass-panel p-8">
+                <h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
+                    <i class="fa-solid fa-chart-radar text-blue-400"></i> 行動傾向パラメーター
+                </h2>
+                
+                <div class="space-y-6">
+                    <!-- Axis 1 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-400 mb-2">
+                            <span>協調</span>
+                            <span class="text-white">意思決定の妥協</span>
+                            <span class="text-red-400">独立 (74)</span>
+                        </div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" style="width: 74%"></div><div class="trait-marker" style="left: 74%"></div></div>
+                    </div>
+                    <!-- Axis 2 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-400 mb-2">
+                            <span>同調</span>
+                            <span class="text-white">意見対立の構図</span>
+                            <span class="text-red-400">ゲーム化 (45)</span>
+                        </div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" style="width: 45%"></div><div class="trait-marker" style="left: 45%"></div></div>
+                    </div>
+                    <!-- Axis 3 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-400 mb-2">
+                            <span>調和・受容</span>
+                            <span class="text-white">人間関係の構築</span>
+                            <span class="text-red-400">成長志向 (77)</span>
+                        </div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" style="width: 77%"></div><div class="trait-marker" style="left: 77%"></div></div>
+                    </div>
+                    <!-- Axis 4 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-400 mb-2">
+                            <span>フォロワー</span>
+                            <span class="text-white">リーダーシップ</span>
+                            <span class="text-red-400">リーダー (34)</span>
+                        </div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" style="width: 34%"></div><div class="trait-marker" style="left: 34%"></div></div>
+                    </div>
+                    <!-- Axis 5 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-400 mb-2">
+                            <span>交流</span>
+                            <span class="text-white">周囲との交流</span>
+                            <span class="text-red-400">内省 (60)</span>
+                        </div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" style="width: 60%"></div><div class="trait-marker" style="left: 60%"></div></div>
+                    </div>
+                    <!-- Axis 6 -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold text-slate-400 mb-2">
+                            <span>表面対処</span>
+                            <span class="text-white">問題解決への参画</span>
+                            <span class="text-red-400">根本解決 (70)</span>
+                        </div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" style="width: 70%"></div><div class="trait-marker" style="left: 70%"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STRENGTHS & STRESSORS -->
+            <section class="space-y-8">
+                <!-- Strengths -->
+                <div class="glass-panel p-8 border-l-4 border-l-emerald-500">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-emerald-400"></i> コアコンピタンス（強み）
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                            <p class="text-sm text-slate-300">感情論を排除し、<strong class="text-white">客観的データと論理</strong>に基づいた合理的な判断ができる。</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                            <p class="text-sm text-slate-300">表面的な火消しではなく、構造的なバグを見抜き<strong class="text-white">根本解決（Root Cause Analysis）</strong>を図る。</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                            <p class="text-sm text-slate-300">馴れ合いの人間関係よりも、<strong class="text-white">互いの成長と成果</strong>にフォーカスしたプロフェッショナルな関係構築。</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Stressors -->
+                <div class="glass-panel p-8 border-l-4 border-l-rose-500">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-rose-400"></i> ストレスのトリガー（弱み・環境）
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-xmark text-rose-500 mt-1"></i>
+                            <p class="text-sm text-slate-300"><strong class="text-white">非効率なルールや手続き</strong>を強要される環境（能力の無駄遣いへの強い苛立ち）。</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-xmark text-rose-500 mt-1"></i>
+                            <p class="text-sm text-slate-300">裁量権のない<strong class="text-white">マイクロマネジメント</strong>や、成果主義ではなく年功序列・属人的な評価システム。</p>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-xmark text-rose-500 mt-1"></i>
+                            <p class="text-sm text-slate-300">目的意識の低い集団や、論理的整合性のない「感情論」による意思決定プロセス。</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- CAREER STRATEGY (Synthesis) -->
+        <section class="glass-panel p-8 md:p-10 bg-gradient-to-br from-gray-900 to-slate-900">
+            <h2 class="text-2xl font-black text-white mb-6 uppercase tracking-wider text-center">
+                Strategic Career Alignment
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-black/40 p-6 rounded-2xl border border-slate-700/50">
+                    <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-magnifying-glass-chart text-blue-400"></i>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">評価システムの透明性</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        コマンダータイプにとって、他者に成果を奪われる不透明な環境は猛毒です。KPIが明確で、売上や処理件数など「データ」で100%客観的に評価される職種（BtoB営業、デジタルマーケティング、SalesOpsなど）が最適解です。
+                    </p>
+                </div>
+                
+                <div class="bg-black/40 p-6 rounded-2xl border border-slate-700/50">
+                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-brain text-purple-400"></i>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">自律性と裁量権</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        「独立」と「根本解決」の数値が高いあなたは、マニュアル通りに動くことを強要される環境では腐敗します。「目的（Goal）」だけを与えられ、そこに至るアプローチを自ら設計できるポジションが必要です。
+                    </p>
+                </div>
+
+                <div class="bg-black/40 p-6 rounded-2xl border border-slate-700/50">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-arrow-trend-up text-emerald-400"></i>
+                    </div>
+                    <h4 class="font-bold text-white mb-2">成長志向の環境</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        和気あいあいとした馴れ合いではなく、「スキルの向上」や「資格取得（TOEIC、簿記等）」がそのまま業務価値に直結する外資系や、専門性の高いコーポレート部門へのシフトが、あなたの性格特性と完璧に合致します。
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
